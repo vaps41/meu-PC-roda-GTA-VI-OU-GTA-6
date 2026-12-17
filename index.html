@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Meu PC roda GTA 6?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,900;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12081f; --bg2:#1b0d30; --card:#221140; --card2:#2a1750;
+  --ink:#fdf6ff; --mut:#c9b8e8; --dim:#9a86c4;
+  --pink:#ff2e88; --orange:#ff8a3d; --cyan:#2ee6ff; --green:#3dff9e; --yellow:#ffd23d; --red:#ff4d5e;
+  --line:rgba(255,255,255,.13); --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.disp{font-family:Archivo,Inter,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+a{color:var(--cyan)}
+button,select{min-height:44px;font:inherit}
+img{max-width:100%;display:block}
+
+/* HERO */
+.hero{position:relative;overflow:hidden}
+.hero .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,8,31,.55),rgba(18,8,31,.1) 65%),linear-gradient(180deg,rgba(18,8,31,.25) 0%,rgba(18,8,31,.55) 55%,var(--bg) 100%)}
+.hero .inner{position:relative;padding-top:64px;padding-bottom:34px}
+/* No celular a arte vira um banner inteiro no topo: o logo VI aparece
+   completo, sem corte nas laterais e sem texto por cima dele. */
+@media(max-width:640px){
+  .hero .art{position:relative;height:auto;aspect-ratio:1200/675;object-fit:cover;object-position:center}
+  .hero .veil{inset:auto 0 auto 0;top:0;height:56.25vw;
+    background:linear-gradient(180deg,transparent 72%,var(--bg) 100%)}
+  .hero .inner{padding-top:14px;padding-bottom:26px}
+  .hero h1{font-size:clamp(2.4rem,13vw,3.2rem)}
+}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(18,8,31,.72);border:1px solid var(--line);
+  border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:600;backdrop-filter:blur(6px)}
+.badge .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.hero h1{font-size:clamp(2.6rem,8vw,5.2rem);font-weight:900;font-style:italic;line-height:.98;margin:18px 0 10px;
+  text-shadow:0 4px 30px rgba(0,0,0,.65);letter-spacing:-.01em}
+.hero h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--pink) 55%,var(--orange));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:640px;font-size:1.08rem;color:#f3eaff;text-shadow:0 2px 14px rgba(0,0,0,.8);margin:0 0 22px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:10px}
+.fact{background:rgba(18,8,31,.72);border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(6px)}
+.fact b{display:block;font-family:Archivo;font-size:1.05rem}
+.fact span{font-size:.8rem;color:var(--mut)}
+
+/* SECTIONS */
+section{padding:38px 0 6px}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:900;font-style:italic;margin:0 0 6px}
+.sub{color:var(--mut);max-width:720px;margin:0 0 20px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:20px}
+
+/* AVALIADOR */
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.presets button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;cursor:pointer;font-weight:600;font-size:.9rem}
+.presets button:hover{border-color:var(--pink);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.field label small{color:var(--dim);font-weight:500}
+select{width:100%;background:#170b2e;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;background:#170b2e;color:var(--mut);border:1px solid var(--line);border-radius:12px;
+  padding:9px 10px;cursor:pointer;font-weight:600;font-size:.9rem;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:linear-gradient(92deg,var(--pink),var(--orange));color:#fff;border-color:transparent}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toggle{display:flex;gap:10px;align-items:flex-start;background:#170b2e;border:1px solid var(--line);
+  border-radius:12px;padding:12px;cursor:pointer;min-height:44px}
+.toggle input{width:20px;height:20px;accent-color:var(--pink);margin-top:2px;flex:none}
+.toggle b{font-size:.92rem;display:block}
+.toggle span{font-size:.8rem;color:var(--mut);display:block}
+
+/* RESULTADO */
+.verdict{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.ring{flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:conic-gradient(var(--pink) calc(var(--p)*1%),rgba(255,255,255,.12) 0)}
+.ring i{width:84px;height:84px;border-radius:50%;background:#1d0f38;display:grid;place-items:center;font-style:normal}
+.ring b{font-family:Archivo;font-size:1.7rem;line-height:1}
+.ring small{font-size:.65rem;color:var(--mut);display:block}
+.verdict h3{margin:0 0 4px;font-size:1.45rem;font-weight:900;font-style:italic}
+.verdict p{margin:0;color:var(--mut);font-size:.95rem}
+.fpsrows{display:grid;gap:10px}
+.fpsrow{display:grid;grid-template-columns:86px 1fr 108px;gap:12px;align-items:center;
+  background:#170b2e;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fpsrow.sel{border-color:var(--pink)}
+.fpsrow .res{font-family:Archivo;font-weight:900}
+.fpsrow .res small{display:block;font-family:Inter;font-weight:500;color:var(--dim);font-size:.72rem}
+.bar{height:12px;background:rgba(255,255,255,.1);border-radius:99px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;transition:width .5s ease}
+.fpsrow .val{text-align:right;font-family:Archivo;font-weight:900;font-size:1.12rem}
+.fpsrow .val small{display:block;font-family:Inter;font-weight:500;color:var(--dim);font-size:.72rem}
+/* Com frame generation: FPS nativo ao lado do valor gerado, lado a lado */
+.fpsrow.fg{grid-template-columns:86px 1fr 216px}
+.fpsrow .pair{display:flex;gap:14px;justify-content:flex-end;align-items:flex-start}
+.fpsrow .pair .nat{color:var(--mut);font-size:1rem;padding-top:2px}
+.fpsrow .pair .nat small{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.fpsrow .pair .gen small{color:var(--pink);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.bar i.genpart{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 5px,rgba(255,255,255,.12) 5px 10px)}
+.fglegend{display:none;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--mut);margin:0 0 10px}
+.fglegend.on{display:flex}
+.fglegend span{display:inline-flex;gap:6px;align-items:center}
+.fglegend i{width:22px;height:10px;border-radius:99px;display:inline-block}
+.fglegend .sw-nat{background:var(--cyan)}
+.fglegend .sw-gen{background:repeating-linear-gradient(45deg,rgba(255,255,255,.65) 0 5px,rgba(255,255,255,.15) 5px 10px);border:1px solid var(--line)}
+@media(max-width:560px){
+  .fpsrow,.fpsrow.fg{grid-template-columns:64px 1fr;grid-template-areas:"res val" "bar bar";row-gap:8px}
+  .fpsrow .res{grid-area:res}
+  .fpsrow .bar{grid-area:bar}
+  .fpsrow .val{grid-area:val}
+  .fpsrow .pair{gap:12px}
+  .fpsrow .pair .nat{font-size:.95rem}
+  .fpsrow .val{font-size:1.05rem}
+}
+.notes{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.notes li{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:.92rem}
+.notes li.warn{border-color:rgba(255,210,61,.5)}
+.notes li.bad{border-color:rgba(255,77,94,.55)}
+.notes li.good{border-color:rgba(61,255,158,.45)}
+.copybtn{margin-top:16px;width:100%;background:linear-gradient(92deg,var(--pink),var(--orange));color:#fff;border:0;
+  border-radius:14px;padding:13px;font-weight:800;cursor:pointer;font-family:Archivo;font-size:1rem}
+.copybtn:active{transform:scale(.99)}
+.disclaimer{font-size:.83rem;color:var(--dim);margin-top:12px}
+
+/* CONSOLES */
+.consoles{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px}
+.console{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.console img{height:150px;width:100%;object-fit:cover;background:#fff}
+.console .body{padding:14px 16px 16px}
+.console h3{margin:0 0 2px;font-size:1.08rem;font-weight:900}
+.console .tag{font-size:.78rem;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:.06em}
+.console dl{margin:10px 0 0;display:grid;gap:5px;font-size:.86rem}
+.console dt{color:var(--dim);float:left;margin-right:6px}
+.console dd{margin:0;text-align:right;font-weight:600}
+.console .equiv{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);font-size:.86rem;color:var(--mut)}
+.console .equiv b{color:var(--ink)}
+.power{height:8px;background:rgba(255,255,255,.1);border-radius:99px;margin-top:10px;overflow:hidden}
+.power i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink),var(--orange));border-radius:99px}
+
+/* TABELA */
+.tblwrap{overflow:hidden;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--card)}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo;background:#170b2e}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:720px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border-bottom:1px solid var(--line);padding:8px 0}
+  td{border:0;padding:5px 14px}
+  td::before{content:attr(data-l)": ";color:var(--dim);font-weight:600}
+  td:first-child{font-size:1.05rem}
+  td:first-child::before{content:""}
+}
+
+/* VARREDURA PC */
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.pill.ok{background:rgba(61,255,158,.16);color:var(--green)}
+.pill.mid{background:rgba(255,210,61,.16);color:var(--yellow)}
+.pill.no{background:rgba(255,77,94,.16);color:#ff8a96}
+table.ports td:first-child{white-space:normal}
+table.ports td.fps{font-family:Archivo;font-weight:900;color:var(--cyan);white-space:normal;min-width:118px}
+table.ports td.fps .fpsval{white-space:nowrap}
+.selo{display:inline-block;margin-top:5px;border-radius:999px;padding:2px 9px;
+  font-family:Inter,sans-serif;font-size:.7rem;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.selo.nat{background:rgba(46,230,255,.15);color:var(--cyan);border:1px solid rgba(46,230,255,.45)}
+.selo.fg{background:rgba(255,46,136,.16);color:#ff7ab0;border:1px solid rgba(255,46,136,.5)}
+.selo.unk{background:rgba(255,210,61,.13);color:var(--yellow);border:1px solid rgba(255,210,61,.45)}
+table.ports td.src{font-size:.85rem;white-space:nowrap}
+table.ports td.src a{font-weight:600;text-decoration:none}
+table.ports td.src a:hover{text-decoration:underline}
+.selolegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;font-size:.84rem;color:var(--mut)}
+.selolegend span{display:inline-flex;gap:7px;align-items:center}
+.selolegend .selo{margin-top:0}
+.timeline{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0}
+.timeline li{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:11px 2px;border-bottom:1px dashed var(--line);font-size:.94rem}
+.timeline li:last-child{border-bottom:0}
+.timeline b{font-family:Archivo;color:var(--orange)}
+.timeline span{color:var(--mut)}
+.timeline span strong{color:var(--ink)}
+@media(max-width:560px){.timeline li{grid-template-columns:82px 1fr;gap:10px}}
+.warnbox{margin-top:18px;background:rgba(255,77,94,.09);border:1px solid rgba(255,77,94,.45);border-radius:var(--r);padding:16px 18px}
+.warnbox b{color:#ffb3ba}
+.warnbox p{margin:6px 0 0;color:var(--mut);font-size:.94rem}
+.gpubars{display:grid;gap:7px;margin-top:14px}
+.gpubar{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;font-size:.88rem}
+.gpubar .bar{height:10px}
+.gpubar b{text-align:right;font-family:Archivo}
+@media(max-width:560px){.gpubar{grid-template-columns:112px 1fr 64px}}
+
+/* FAQ / FONTES */
+.faq{display:grid;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+.faq summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px}
+.faq p{color:var(--mut);margin:0 0 14px}
+.fontes{font-size:.88rem;color:var(--mut);padding-left:18px;display:grid;gap:6px}
+
+/* SUGESTÃO */
+.sugestao .grid{align-items:start}
+.sugestao input[type="text"],.sugestao input[type="email"],.sugestao textarea{width:100%;background:#170b2e;color:var(--ink);
+  border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;min-height:44px}
+.sugestao textarea{min-height:118px;resize:vertical;line-height:1.5}
+.sugestao input[type="text"]:focus,.sugestao input[type="email"]:focus,.sugestao textarea:focus,.sugestao select:focus{
+  outline:2px solid var(--pink);outline-offset:1px;border-color:transparent}
+.sugestao .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.sugestao .acoes .copybtn{flex:1 1 220px;width:auto;margin-top:0}
+.sugestao .baixarbtn{flex:1 1 180px;background:transparent;color:var(--ink);border:1px solid var(--line);
+  border-radius:14px;padding:13px;font-weight:700;cursor:pointer;font-family:Archivo;font-size:1rem}
+.sugestao .baixarbtn:hover{border-color:var(--cyan)}
+.sugestao .feedback{display:none;margin:14px 0 0;border-radius:12px;padding:11px 14px;font-size:.93rem}
+.sugestao .feedback.on{display:block}
+.sugestao .feedback.ok{background:rgba(61,255,158,.1);border:1px solid rgba(61,255,158,.45)}
+.sugestao .feedback.erro{background:rgba(255,77,94,.1);border:1px solid rgba(255,77,94,.5)}
+.sugestao .feedback.aviso{background:rgba(255,210,61,.1);border:1px solid rgba(255,210,61,.5)}
+.sugestao .copybtn[disabled]{opacity:.65;cursor:wait}
+.sugestao .acoes .baixarbtn{flex:1 1 140px}
+.sugestao .passos{margin:0;padding-left:20px;display:grid;gap:10px;color:var(--mut);font-size:.95rem}
+.sugestao .passos b{color:var(--ink)}
+footer{padding:36px 0 44px;color:var(--dim);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="art" src="assets/gta6-arte.jpg" alt="Arte oficial de Grand Theft Auto VI, com o logo VI em degradê rosa e laranja cercado por cenas de Vice City">
+  <div class="veil"></div>
+  <div class="wrap inner">
+    <span class="badge"><span class="dot"></span> GTA VI já saiu nos consoles · no PC, por enquanto só ports não oficiais</span>
+    <h1>Meu PC roda<br><span class="grad">GTA 6?</span></h1>
+    <p class="lead">Monte sua configuração aqui embaixo e descubra, em segundos, se o seu PC aguenta Leonida — e a quantos FPS, em 720p, 1080p, 2K e 4K. E logo abaixo do teste, a varredura completa do que <strong>já rodou no PC de verdade</strong>, versão por versão.</p>
+    <div class="facts">
+      <div class="fact"><b>19 nov 2026</b><span>lançamento no PS5 e Xbox Series X|S</span></div>
+      <div class="fact"><b>30 FPS</b><span>é como o jogo roda nos consoles hoje</span></div>
+      <div class="fact"><b>PC: sem data</b><span>Rockstar não anunciou requisitos oficiais</span></div>
+      <div class="fact"><b>~212 GB</b><span>tamanho do jogo nos consoles</span></div>
+      <div class="fact"><b>29,2 FPS</b><span>melhor marca medida num port não oficial (RTX 4070)</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="avaliador">
+  <h2>Teste seu PC agora</h2>
+  <p class="sub">Escolha processador, placa de vídeo, memória e armazenamento. O resultado é uma <strong>estimativa para a futura versão oficial</strong>, calculada a partir do hardware dos consoles e das previsões da imprensa especializada. Os ports não oficiais que já rodam hoje são camadas de tradução sem otimização e ficam bem abaixo disso — os números reais deles estão na varredura logo abaixo.</p>
+
+  <div class="presets" aria-label="Configurações de exemplo">
+    <button type="button" data-preset="fraco">PC de entrada</button>
+    <button type="button" data-preset="popular">PC gamer popular no Brasil</button>
+    <button type="button" data-preset="forte">PC forte</button>
+    <button type="button" data-preset="top">PC dos sonhos</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="field">
+        <label for="cpu">Processador (CPU)</label>
+        <select id="cpu"></select>
+      </div>
+      <div class="field">
+        <label for="gpu">Placa de vídeo (GPU)</label>
+        <select id="gpu"></select>
+      </div>
+      <div class="field">
+        <label>Memória RAM</label>
+        <div class="seg" id="ram">
+          <button type="button" data-v="8" aria-pressed="false">8 GB</button>
+          <button type="button" data-v="16" aria-pressed="true">16 GB</button>
+          <button type="button" data-v="32" aria-pressed="false">32 GB</button>
+          <button type="button" data-v="64" aria-pressed="false">64 GB</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Armazenamento <small>(onde o jogo vai ficar instalado)</small></label>
+        <div class="seg" id="storage">
+          <button type="button" data-v="hdd" aria-pressed="false">HD comum</button>
+          <button type="button" data-v="sata" aria-pressed="false">SSD SATA</button>
+          <button type="button" data-v="nvme" aria-pressed="true">SSD NVMe</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Qualidade gráfica</label>
+        <div class="seg" id="quality">
+          <button type="button" data-v="baixo" aria-pressed="false">Baixo</button>
+          <button type="button" data-v="medio" aria-pressed="true">Médio</button>
+          <button type="button" data-v="alto" aria-pressed="false">Alto</button>
+          <button type="button" data-v="ultra" aria-pressed="false">Ultra</button>
+          <button type="button" data-v="rt" aria-pressed="false">Ultra + Ray Tracing</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Sua resolução principal</label>
+        <div class="seg" id="res">
+          <button type="button" data-v="720" aria-pressed="false">720p</button>
+          <button type="button" data-v="1080" aria-pressed="true">1080p</button>
+          <button type="button" data-v="1440" aria-pressed="false">2K · 1440p</button>
+          <button type="button" data-v="2160" aria-pressed="false">4K</button>
+        </div>
+      </div>
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="upscale" checked>
+          <span><b>DLSS / FSR ligado</b><span>Upscaling por IA: renderiza menor e amplia</span></span></label>
+        <label class="toggle"><input type="checkbox" id="fg">
+          <span><b>Frame Generation</b><span>Gera quadros extras (DLSS FG / FSR FG)</span></span></label>
+      </div>
+    </div>
+
+    <div class="card" aria-live="polite">
+      <div class="verdict">
+        <div class="ring" id="ring" style="--p:50"><i><span><b id="score">–</b><small>DE 100</small></span></i></div>
+        <div>
+          <h3 id="verdictTitle">Calculando…</h3>
+          <p id="verdictText"></p>
+        </div>
+      </div>
+      <p class="fglegend" id="fgLegend"><span><i class="sw-nat"></i> FPS nativo (desenhado pelo PC)</span><span><i class="sw-gen"></i> quadros gerados por IA</span></p>
+      <div class="fpsrows" id="fpsRows"></div>
+      <ul class="notes" id="notes"></ul>
+      <button type="button" class="copybtn" id="copyBtn">Copiar meu resultado</button>
+      <p class="disclaimer">Estimativa com margem de ±15% para a versão oficial, que a Rockstar ainda não anunciou. Não confunda com os ports não oficiais: eles rodam o código vazado do Xbox traduzido na marra, sem otimização — por isso uma RTX 4070 faz ~29 FPS neles, e faria bem mais num port oficial bem feito.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ja-rodou">
+  <h2>Varredura: o que já rodou no PC — e a quantos FPS</h2>
+  <p class="sub">Pesquisa feita em <strong>12 de dezembro de 2026</strong> na imprensa brasileira e internacional e nos rastreadores da comunidade (PortWatch VI). Resumo honesto: <strong>sim, o GTA VI já roda no PC</strong> — mas não é versão oficial. Um dia depois do lançamento, arquivos da versão de Xbox vazaram (~209 GB) e, desde 23 de novembro, dezenas de projetos de fãs tentam fazer esse código rodar no Windows. Em três semanas, eles saíram de <strong>~1 FPS</strong> para <strong>perto de 30 FPS renderizados</strong> em PC forte. Nenhum projeto tem a campanha completa verificada, todos travam e fecham, e a Take-Two já derrubou cerca de <strong>13,9 mil repositórios</strong> no GitHub.</p>
+
+  <p class="selolegend" aria-label="Legenda dos selos de FPS">
+    <span><span class="selo nat">FPS nativo</span> quadros que o PC realmente desenha</span>
+    <span><span class="selo fg">Com frame generation</span> metade (ou mais) dos quadros é gerada por IA</span>
+    <span><span class="selo unk">Frame gen. não informado</span> a fonte não diz se estava ligado</span>
+  </p>
+  <div class="tblwrap">
+  <table class="ports">
+    <thead><tr><th>Versão não oficial</th><th>PC do teste</th><th>FPS</th><th>Condições</th><th>Confiança</th><th>Fonte</th></tr></thead>
+    <tbody>
+      <tr><td>VIctory (a base de quase todos)</td><td data-l="PC">RX 6700 XT</td><td class="fps" data-l="FPS"><span class="fpsval">~1 FPS</span><br><span class="selo nat">FPS nativo</span></td><td data-l="Condições">25–26/nov: menus a 30 FPS, mundo aberto a ~1 FPS, sombras pretas</td><td data-l="Confiança"><span class="pill ok">documentado</span></td><td class="src" data-l="Fonte"><a href="https://www.modemguides.com/blogs/modemguides-blog/gta-6-pc-port-timeline-verified-claims" target="_blank" rel="noopener">Modem Guides ↗</a></td></tr>
+      <tr><td>Belobug (AMD)</td><td data-l="PC">RX 9070 XT · Ryzen 7 9800X3D · 64 GB</td><td class="fps" data-l="FPS"><span class="fpsval">~22 FPS</span><br><span class="selo nat">FPS nativo</span></td><td data-l="Condições">27/nov, sem travar; o PortWatch viu rodando</td><td data-l="Confiança"><span class="pill ok">visto pelo PortWatch</span></td><td class="src" data-l="Fonte"><a href="https://gamersnews.com.br/gta-6-pc-ports-90-por-cento-22-fps-portwatch/" target="_blank" rel="noopener">Gamers News · PortWatch ↗</a></td></tr>
+      <tr><td>VIctory-NVIDIA</td><td data-l="PC">RTX 5070 · Ryzen 7 9800X3D · 64 GB</td><td class="fps" data-l="FPS"><span class="fpsval">~20 FPS</span><br><span class="selo nat">FPS nativo</span></td><td data-l="Condições">27/nov, sem frame generation; abertura do jogo a 26–30 FPS segundo o projeto</td><td data-l="Confiança"><span class="pill ok">confirmado pelo PortWatch</span></td><td class="src" data-l="Fonte"><a href="https://gamersnews.com.br/gta-6-pc-ports-90-por-cento-22-fps-portwatch/" target="_blank" rel="noopener">Gamers News · PortWatch ↗</a></td></tr>
+      <tr><td>BoYoo</td><td data-l="PC">RTX 5070 Ti · Ryzen 7 9800X3D · 32 GB</td><td class="fps" data-l="FPS"><span class="fpsval">25–30 FPS</span><br><span class="selo nat">FPS nativo</span></td><td data-l="Condições">Missão de barco em águas abertas (cena leve); média de 27, usando 15,4 GB de RAM e 12 GB de VRAM</td><td data-l="Confiança"><span class="pill mid">relato com telemetria</span></td><td class="src" data-l="Fonte"><a href="https://mezha.ua/en/news/gta-6-dosyagla-30-fps-na-pk-ta-60-fps-na-zlamaniy-playstation-317619/amp/" target="_blank" rel="noopener">Mezha ↗</a></td></tr>
+      <tr><td>Demo do Qboat</td><td data-l="PC">RTX 4060 8 GB · Core i5-12400F</td><td class="fps" data-l="FPS"><span class="fpsval">70–73 FPS</span><br><span class="selo fg">Com frame generation</span></td><td data-l="Condições">30/nov, 1080p com DLSS Qualidade <em>e frame generation ligados</em>, voo de helicóptero; 17,8 GB de RAM e ~7,5 GB de VRAM. Sem frame generation, seria cerca de metade</td><td data-l="Confiança"><span class="pill mid">vídeo do autor</span></td><td class="src" data-l="Fonte"><a href="https://pt.gamegpu.com/news/igry/pk-versiya-gta-6-pokazala-72-fps-na-videokarte-core-i5-12400f-i-rtx-4060-s-8-gb-videopamyati" target="_blank" rel="noopener">GameGPU ↗</a></td></tr>
+      <tr><td>larp-amd / CNF Larp (líder atual)</td><td data-l="PC">RTX 4070 · Ryzen 7 7700X</td><td class="fps" data-l="FPS"><span class="fpsval">29,2 FPS</span><br><span class="selo nat">FPS nativo</span></td><td data-l="Condições">6–7/dez, PC de referência do PortWatch: 29,2 sem ray tracing, 24,9 com ray tracing; ~30 renderizados viram ~60 exibidos com frame generation</td><td data-l="Confiança"><span class="pill ok">medido pelo PortWatch</span></td><td class="src" data-l="Fonte"><a href="https://canaltech.com.br/games/gta-6-no-pc-recompilacao-de-fas-chega-a-30-fps-mas-exige-maquina-topo-de-linha/" target="_blank" rel="noopener">Canaltech · PortWatch ↗</a></td></tr>
+      <tr><td>CNF</td><td data-l="PC">RTX 5070 · Ryzen 5 7600X</td><td class="fps" data-l="FPS"><span class="fpsval">50–55 FPS</span><br><span class="selo unk">Frame gen. não informado</span></td><td data-l="Condições">Em partes do mapa; em 1440p com DLSS Qualidade, acima de 40 FPS</td><td data-l="Confiança"><span class="pill mid">relato de jogador</span></td><td class="src" data-l="Fonte"><a href="https://www.notebookcheck.net/GTA-6-PC-port-hits-50-fps-at-4K-with-ray-tracing-in-performance-breakthrough.1469411.0.html" target="_blank" rel="noopener">Notebookcheck ↗</a></td></tr>
+      <tr><td>CNF</td><td data-l="PC">RTX 5090 · Ryzen 7 9800X3D</td><td class="fps" data-l="FPS"><span class="fpsval">30–50 FPS</span><br><span class="selo unk">Frame gen. não informado</span></td><td data-l="Condições">4K com ray tracing, voo de hidroavião à noite; configurações exatas não divulgadas</td><td data-l="Confiança"><span class="pill mid">vídeo circulando</span></td><td class="src" data-l="Fonte"><a href="https://www.notebookcheck.net/GTA-6-PC-port-hits-50-fps-at-4K-with-ray-tracing-in-performance-breakthrough.1469411.0.html" target="_blank" rel="noopener">Notebookcheck ↗</a></td></tr>
+      <tr><td>larp</td><td data-l="PC">RTX 5080</td><td class="fps" data-l="FPS"><span class="fpsval">30–50 FPS</span><br><span class="selo nat">FPS nativo</span></td><td data-l="Condições">6/dez, 4K com DLSS Performance e ray tracing, <em>sem</em> frame generation, dirigindo em Key Lento; 50 é o topo, sem média publicada</td><td data-l="Confiança"><span class="pill mid">vídeo não verificado</span></td><td class="src" data-l="Fonte"><a href="https://gamersnews.com.br/gta-6-pc-larp-cnf-50-fps-ps5/" target="_blank" rel="noopener">Gamers News ↗</a></td></tr>
+      <tr><td>LARP AMD 4.5 / CNF em portáteis</td><td data-l="PC">Legion Go 2 · Legion Go S · ROG Ally X</td><td class="fps" data-l="FPS"><span class="fpsval">14–22 FPS</span><br><span class="selo nat">14–22 nativo</span> <span class="selo fg">~40 com frame gen.</span></td><td data-l="Condições">720p no perfil do Xbox Series S; Legion Go S chega a ~40 só com frame generation. Nenhum portátil sustenta 30 FPS reais</td><td data-l="Confiança"><span class="pill mid">relatos de jogadores</span></td><td class="src" data-l="Fonte"><a href="https://www.notebookcheck.net/Unofficial-GTA-6-PC-port-runs-on-Lenovo-s-Legion-Go-S-handheld.1470144.0.html" target="_blank" rel="noopener">Notebookcheck ↗</a></td></tr>
+      <tr><td>Project GTAC</td><td data-l="PC">RTX 2070 · Core i7-10700 · 32 GB</td><td class="fps" data-l="FPS"><span class="fpsval">~66 FPS?</span><br><span class="selo unk">Frame gen. não informado</span></td><td data-l="Condições">Alega média de 66 FPS em 4K com DLSS, mas o código é fechado, áudio e texturas estão quebrados e ninguém de fora verificou</td><td data-l="Confiança"><span class="pill no">sem verificação</span></td><td class="src" data-l="Fonte"><a href="https://www.tweaktown.com/news/114966/gta-6-on-pc-is-now-running-at-66-fps-in-4k-with-dlss-a-week-after-the-xbox-build-leaked/index.html" target="_blank" rel="noopener">TweakTown ↗</a></td></tr>
+      <tr><td>Projeto do D. Everett Hinton</td><td data-l="PC">não informado</td><td class="fps" data-l="FPS"><span class="fpsval">até 180 FPS?</span><br><span class="selo fg">Com frame generation</span></td><td data-l="Condições">28/nov, tela ultrawide 5120×1440 com frame generation; sem informar o PC nem publicar código</td><td data-l="Confiança"><span class="pill no">sem verificação</span></td><td class="src" data-l="Fonte"><a href="https://gamersnews.com.br/gta-6-pc-larp-cnf-50-fps-ps5/" target="_blank" rel="noopener">Gamers News ↗</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="disclaimer">Como ler esses números: cada linha traz o selo do tipo de FPS e o link da fonte daquele número específico. <strong>FPS nativo</strong> é o que o PC realmente desenha; <strong>com frame generation</strong>, a tela mostra o dobro, mas metade dos quadros é inventada por IA. Onde o selo é <strong>“frame gen. não informado”</strong>, a fonte não diz se o recurso estava ligado — então não trate aquele número como FPS nativo. Quase todo número acima de 50 que circula por aí é com frame generation, DLSS, cena leve (mar aberto, voo) ou os três juntos. No centro denso de Vice City, o teto realista hoje é <strong>~30 FPS num PC topo de linha</strong> — o mesmo que os consoles entregam, só que com travamentos, reflexos piscando e fechamentos.</p>
+
+  <div class="card" style="margin-top:18px">
+    <h3 style="margin:0 0 4px;font-weight:900;font-style:italic">E a sua placa? Medianas da comunidade no port CNF</h3>
+    <p style="margin:0;color:var(--mut);font-size:.94rem">Compilado de relatos de usuários publicado em 7 de dezembro, ray tracing desligado. Não é benchmark controlado — cada pessoa testou numa cena e configuração diferentes — mas mostra a ordem de grandeza: placa popular sofre, e 8 GB de VRAM é o gargalo.</p>
+    <p style="margin:10px 0 0;font-size:.86rem;color:var(--mut)"><span class="selo unk" style="margin-top:0">Frame gen. não informado</span> &nbsp;os relatos não dizem se o frame generation estava ligado. Fonte: <a href="https://en.gamegpu.com/news/igry/radeon-rx-9070-xt-oboshla-geforce-rtx-5080-v-fanatskom-porte-grand-theft-auto-vi-dlya-pk" target="_blank" rel="noopener">GameGPU — medianas da comunidade no port CNF ↗</a></p>
+    <div class="gpubars">
+      <div class="gpubar"><span>RX 9070 XT</span><div class="bar"><i style="width:100%;background:var(--green)"></i></div><b>35,5 FPS</b></div>
+      <div class="gpubar"><span>RTX 5080</span><div class="bar"><i style="width:90%;background:var(--green)"></i></div><b>32 FPS</b></div>
+      <div class="gpubar"><span>RTX 5070 Ti</span><div class="bar"><i style="width:85%;background:#a6ff3d"></i></div><b>30 FPS</b></div>
+      <div class="gpubar"><span>RTX 5060</span><div class="bar"><i style="width:70%;background:var(--yellow)"></i></div><b>25 FPS</b></div>
+      <div class="gpubar"><span>RTX 4070 / 5070</span><div class="bar"><i style="width:68%;background:var(--yellow)"></i></div><b>24 FPS</b></div>
+      <div class="gpubar"><span>RTX 3070 / 3060 Ti / 3050</span><div class="bar"><i style="width:56%;background:var(--orange)"></i></div><b>20 FPS</b></div>
+      <div class="gpubar"><span>RTX 4060 / 4060 Ti 8 GB</span><div class="bar"><i style="width:54%;background:var(--orange)"></i></div><b>19 FPS</b></div>
+      <div class="gpubar"><span>RTX 3060 12 GB</span><div class="bar"><i style="width:45%;background:var(--red)"></i></div><b>16 FPS</b></div>
+    </div>
+    <p class="disclaimer">Relatos avulsos batem com isso: RTX 3070 Ti a 26–27 FPS em 1080p sem ray tracing; RTX 3060 12 GB com mediana de ~15 FPS e fechando sozinha nas execuções registradas; placas de 8 GB tendem a fechar depois de 5–10 minutos. Isso é o port <em>não oficial e sem otimização</em> — a versão oficial da Rockstar tende a rodar bem melhor no mesmo hardware, e é para ela que a calculadora acima estima.</p>
+  </div>
+
+  <ul class="timeline">
+    <li><b>19–20/nov</b><span><strong>Lançamento só nos consoles</strong> e, um dia depois, vazamento dos arquivos da versão de Xbox (~209 GB, ainda sem o executável).</span></li>
+    <li><b>23/nov</b><span>O executável aparece; em horas surgem telas de boot no PC. Nasce o <strong>VIctory</strong>: menus a 30 FPS, mundo a ~1 FPS.</span></li>
+    <li><b>24/nov</b><span>Take-Two derruba o projeto <strong>Leonida</strong> e sua rede: <strong>3.007 repositórios</strong> fora do ar de uma vez.</span></li>
+    <li><b>27/nov</b><span>Primeiros números jogáveis: <strong>Belobug a ~22 FPS</strong> (RX 9070 XT) e <strong>VIctory-NVIDIA a ~20 FPS</strong> (RTX 5070), já sem travar.</span></li>
+    <li><b>30/nov</b><span>Demo em placa popular: <strong>RTX 4060 a ~72 FPS exibidos</strong> em 1080p, com DLSS e frame generation.</span></li>
+    <li><b>1–3/dez</b><span>Novas levas de DMCA derrubam VIctory e cia.; total chega a <strong>~13,9 mil repositórios</strong>. Nos documentos, a Take-Two descreve os ports como feitos “antes do lançamento comercial” dela — a primeira menção escrita a uma versão de PC, mas sem data.</span></li>
+    <li><b>5–7/dez</b><span>Era <strong>CNF/larp</strong>: 29,2 FPS medidos numa RTX 4070, vídeos de 30–50 FPS em 4K em RTX 5080/5090 e o jogo abrindo até em portáteis.</span></li>
+    <li><b>Hoje</b><span>Nenhum port tem campanha completa verificada; todos dependem dos arquivos vazados e podem sumir a qualquer momento. <strong>Versão oficial de PC: ainda sem anúncio nem data</strong> (reportagem do GamesBeat aponta o 1º trimestre de 2027, sem confirmação).</span></li>
+  </ul>
+
+  <div class="warnbox">
+    <b>Não baixe “GTA 6 para PC” de lugar nenhum.</b>
+    <p>Este site não indica onde baixar nada, por dois motivos: os ports usam arquivos vazados que a Take-Two está derrubando, e o resto é golpe. Pesquisadores encontraram <strong>124 repositórios falsos</strong> distribuindo malware disfarçado de “emulador de PS5 com GTA 6”, além de launchers com trojan e torrents falsos. Se um site promete GTA 6 PC grátis, beta ou chave da Steam, é isca para roubar suas senhas.</p>
+  </div>
+</section>
+
+<section id="consoles">
+  <h2>Os consoles são a régua</h2>
+  <p class="sub">Como o GTA VI só existe hoje no PS5 e no Xbox Series X|S, é o hardware deles que diz o tamanho da exigência. Em todos eles o jogo roda a <strong>30 FPS</strong> — ou seja: para jogar a 60 FPS no PC, você precisa de uma máquina bem mais forte que um console. A barra mostra a força gráfica de cada um.</p>
+  <div class="consoles">
+    <article class="console">
+      <img src="assets/xbox-series-s.jpg" alt="Console Xbox Series S branco ao lado do controle">
+      <div class="body">
+        <span class="tag">O piso mínimo</span>
+        <h3>Xbox Series S</h3>
+        <div class="power"><i style="width:24%"></i></div>
+        <dl>
+          <div><dt>GPU</dt><dd>4 TFLOPS · RDNA 2</dd></div>
+          <div><dt>CPU</dt><dd>Zen 2 · 8 núcleos</dd></div>
+          <div><dt>Memória</dt><dd>10 GB GDDR6</dd></div>
+          <div><dt>Disco</dt><dd>Sem leitor · 512 GB</dd></div>
+        </dl>
+        <p class="equiv">Equivale no PC a uma <b>GTX 1660 Super / RTX 2060</b>. É a máquina mais fraca em que o GTA VI roda — o seu PC precisa ser pelo menos isso.</p>
+      </div>
+    </article>
+    <article class="console">
+      <img src="assets/ps5.jpg" alt="Console PlayStation 5 com leitor de disco ao lado do controle DualSense">
+      <div class="body">
+        <span class="tag">Com disco e sem disco</span>
+        <h3>PS5 · PS5 Digital</h3>
+        <div class="power"><i style="width:62%"></i></div>
+        <dl>
+          <div><dt>GPU</dt><dd>10,28 TFLOPS · RDNA 2</dd></div>
+          <div><dt>CPU</dt><dd>Zen 2 · até 3,5 GHz</dd></div>
+          <div><dt>Memória</dt><dd>16 GB GDDR6</dd></div>
+          <div><dt>Disco</dt><dd>Com ou sem leitor · 1 TB</dd></div>
+        </dl>
+        <p class="equiv">A versão com disco e a digital têm <b>exatamente a mesma força</b> — só muda o leitor. No PC, equivale a uma <b>RTX 2070 Super / RX 6700</b>.</p>
+      </div>
+    </article>
+    <article class="console">
+      <img src="assets/xbox-series-x.jpg" alt="Console Xbox Series X preto em formato de torre">
+      <div class="body">
+        <span class="tag">O Xbox mais forte</span>
+        <h3>Xbox Series X</h3>
+        <div class="power"><i style="width:73%"></i></div>
+        <dl>
+          <div><dt>GPU</dt><dd>12,15 TFLOPS · RDNA 2</dd></div>
+          <div><dt>CPU</dt><dd>Zen 2 · até 3,8 GHz</dd></div>
+          <div><dt>Memória</dt><dd>16 GB GDDR6</dd></div>
+          <div><dt>Disco</dt><dd>Com leitor · 1 TB</dd></div>
+        </dl>
+        <p class="equiv">Um pouco acima do PS5 comum. No PC, equivale a uma <b>RTX 3070 / RX 6700 XT</b> — e mesmo assim o GTA VI fica nos 30 FPS nele.</p>
+      </div>
+    </article>
+    <article class="console">
+      <img src="assets/ps5-pro.jpg" alt="Console PlayStation 5 Pro branco com as três listras pretas características">
+      <div class="body">
+        <span class="tag">O mais top de todos</span>
+        <h3>PS5 Pro</h3>
+        <div class="power"><i style="width:100%"></i></div>
+        <dl>
+          <div><dt>GPU</dt><dd>16,7 TFLOPS · RDNA avançada</dd></div>
+          <div><dt>CPU</dt><dd>Zen 2 · 8 núcleos</dd></div>
+          <div><dt>Memória</dt><dd>16 GB GDDR6 + 2 GB</dd></div>
+          <div><dt>Disco</dt><dd>Sem leitor · 2 TB</dd></div>
+        </dl>
+        <p class="equiv">O console mais forte da geração, com upscaling por IA (PSSR). No PC, equivale a uma <b>RTX 5060 Ti / RX 9060 XT de 16 GB</b>.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="requisitos">
+  <h2>Requisitos estimados para PC</h2>
+  <p class="sub">A Rockstar ainda não divulgou nada oficial. Cruzando o hardware dos consoles, as previsões da imprensa e o que os ports não oficiais já mostraram (muito consumo de memória e placas de 8 GB sofrendo), o consenso dos especialistas é este:</p>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th>Perfil</th><th>Meta</th><th>Processador</th><th>Placa de vídeo</th><th>RAM</th><th>Espaço</th></tr></thead>
+    <tbody>
+      <tr><td>Mínimo</td><td data-l="Meta">1080p · 30 FPS · baixo, com DLSS/FSR</td><td data-l="CPU">Ryzen 5 3600 ou Core i5-10400</td><td data-l="GPU">RTX 2060, RX 6600 ou Arc A750</td><td data-l="RAM">16 GB</td><td data-l="Espaço">~220 GB em SSD</td></tr>
+      <tr><td>Recomendado</td><td data-l="Meta">1080p · 60 FPS · médio</td><td data-l="CPU">Ryzen 5 5600 ou Core i5-12400F</td><td data-l="GPU">RTX 4060 Ti, RTX 3070 ou RX 6750 XT</td><td data-l="RAM">16 GB</td><td data-l="Espaço">~220 GB em SSD NVMe</td></tr>
+      <tr><td>Alto</td><td data-l="Meta">2K (1440p) · 60 FPS · alto</td><td data-l="CPU">Ryzen 7 7800X3D ou Core i7-12700K</td><td data-l="GPU">RTX 4070 Super, RTX 5070 ou RX 7800 XT</td><td data-l="RAM">32 GB</td><td data-l="Espaço">~220 GB em SSD NVMe</td></tr>
+      <tr><td>Ultra</td><td data-l="Meta">4K · 60 FPS · ray tracing no máximo</td><td data-l="CPU">Ryzen 7 9800X3D ou Core i9-13900K</td><td data-l="GPU">RTX 5080, RTX 4090 ou RX 7900 XTX</td><td data-l="RAM">32 GB</td><td data-l="Espaço">~220 GB em SSD NVMe</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="disclaimer">Em todos os perfis, SSD é praticamente obrigatório: o jogo foi desenhado para o armazenamento rápido dos consoles e passa de 200 GB. Placas com 8 GB de VRAM devem funcionar, mas no limite — para texturas altas em 2K, 12 GB ou mais é o seguro.</p>
+</section>
+
+<section id="duvidas">
+  <h2>Perguntas diretas</h2>
+  <div class="faq">
+    <details>
+      <summary>Mas eu vi vídeo de GTA 6 rodando no PC, com FPS na tela…</summary>
+      <p>Depende do vídeo. Muita coisa que circula é IA ou mod de GTA V disfarçado — mas, desde o vazamento dos arquivos da versão de Xbox, <strong>existem ports não oficiais rodando o jogo de verdade no Windows</strong>, e a imprensa já mediu vários: o líder atual (larp-amd/CNF) faz 29,2 FPS numa RTX 4070, e há vídeos de 30–50 FPS em 4K em RTX 5080/5090. A tabela completa, versão por versão, está na <a href="#ja-rodou">varredura acima</a>. Só não confunda: nada disso é a versão oficial, que a Rockstar ainda não anunciou.</p>
+    </details>
+    <details>
+      <summary>Quando o GTA VI chega ao PC?</summary>
+      <p>Não há data oficial, e a Rockstar ainda não anunciou a versão. O sinal mais concreto veio dos documentos da própria Take-Two ao derrubar os ports não oficiais em dezembro: ela os descreve como feitos “antes do lançamento comercial” dela, o que sugere uma versão de PC a caminho — mas sem data, preço ou requisitos. Reportagem do GamesBeat (outubro de 2026, quatro fontes) aponta o primeiro trimestre de 2027, sem confirmação. No histórico da empresa, o GTA V levou cerca de 19 meses para chegar ao PC e o Red Dead Redemption 2, cerca de um ano.</p>
+    </details>
+    <details>
+      <summary>Posso baixar esses ports não oficiais?</summary>
+      <p>Não recomendamos, e este site não indica onde baixar. Os ports dependem de arquivos vazados da versão de Xbox, a Take-Two já derrubou cerca de 13,9 mil repositórios deles, nenhum tem a campanha completa verificada e todos travam e fecham. Pior: a maioria dos “downloads de GTA 6 PC” que aparece em busca e rede social é golpe com malware — pesquisadores acharam 124 repositórios falsos distribuindo vírus disfarçado de emulador. O caminho seguro é esperar o anúncio oficial da Rockstar (ou jogar nos consoles, inclusive via Remote Play).</p>
+    </details>
+    <details>
+      <summary>Por que 60 FPS no PC pede tanto, se o PS5 roda o jogo?</summary>
+      <p>Porque nos consoles o GTA VI roda a 30 FPS, com resolução dinâmica e upscaling. Dobrar para 60 FPS exige aproximadamente o dobro de força de processador e de placa de vídeo — é por isso que o perfil “recomendado” já pede hardware acima do PS5 Pro.</p>
+    </details>
+    <details>
+      <summary>Vale a pena trocar de peça agora pensando no GTA VI?</summary>
+      <p>Comprar hardware hoje é apostar sem os requisitos oficiais. Se for montar ou melhorar o PC, mire no perfil “recomendado” (RTX 4060 Ti / RX 6750 XT, 16–32 GB de RAM e SSD NVMe com espaço de sobra): é a faixa que os especialistas consideram segura para 1080p a 60 FPS e que já roda qualquer jogo atual muito bem.</p>
+    </details>
+    <details>
+      <summary>Notebook conta? E placa integrada?</summary>
+      <p>Conta, mas placa de notebook com o mesmo nome costuma ser 20–40% mais fraca que a de desktop — jogue ligado na tomada e considere um degrau abaixo na lista. Gráficos integrados (Vega, Iris Xe, Radeon 780M) ficam abaixo do Xbox Series S: no máximo 720p no baixo, com engasgos. Nos ports não oficiais, portáteis como Legion Go e ROG Ally X ficaram entre 14 e 22 FPS reais em 720p — abre, mas não é jogável de verdade.</p>
+    </details>
+  </div>
+</section>
+
+<section id="fontes">
+  <h2>De onde vieram esses números</h2>
+  <p class="sub">Varredura feita em 12 de dezembro de 2026. Os FPS dos ports não oficiais são os números publicados pelas fontes abaixo (cada um com seu nível de verificação, marcado na tabela); o cálculo da calculadora é uma estimativa para a futura versão oficial.</p>
+  <ul class="fontes">
+    <li><a href="https://canaltech.com.br/games/gta-6-no-pc-recompilacao-de-fas-chega-a-30-fps-mas-exige-maquina-topo-de-linha/" target="_blank" rel="noopener">Canaltech — GTA 6 no PC: recompilação de fãs chega a 29,2 FPS numa RTX 4070</a></li>
+    <li><a href="https://gamersnews.com.br/gta-6-pc-larp-cnf-50-fps-ps5/" target="_blank" rel="noopener">Gamers News — larp e ports chegam a 50 FPS em 4K (RTX 5080), 180 FPS com frame gen e rodam em portáteis</a></li>
+    <li><a href="https://gamersnews.com.br/gta-6-pc-ports-90-por-cento-22-fps-portwatch/" target="_blank" rel="noopener">Gamers News — Placar de 27/nov: Belobug a 22 FPS, VIctory-NVIDIA a 20 FPS (PortWatch)</a></li>
+    <li><a href="https://www.notebookcheck.net/GTA-6-PC-port-hits-50-fps-at-4K-with-ray-tracing-in-performance-breakthrough.1469411.0.html" target="_blank" rel="noopener">Notebookcheck — Port CNF a até 50 FPS em 4K com ray tracing numa RTX 5090; RTX 5070 acima de 40 em 1440p</a></li>
+    <li><a href="https://www.notebookcheck.net/Finally-playable-GTA-6-PC-port-makes-unexpected-progress-hits-nearly-30-FPS.1470589.0.html" target="_blank" rel="noopener">Notebookcheck — larp-amd a 29,2 FPS (RTX 4070 + Ryzen 7 7700X) no PC de referência do PortWatchVI</a></li>
+    <li><a href="https://pt.gamegpu.com/news/igry/pk-versiya-gta-6-pokazala-72-fps-na-videokarte-core-i5-12400f-i-rtx-4060-s-8-gb-videopamyati" target="_blank" rel="noopener">GameGPU — Demo não oficial a ~72 FPS numa RTX 4060 (1080p, DLSS + frame generation)</a></li>
+    <li><a href="https://en.gamegpu.com/news/igry/radeon-rx-9070-xt-oboshla-geforce-rtx-5080-v-fanatskom-porte-grand-theft-auto-vi-dlya-pk" target="_blank" rel="noopener">GameGPU — Medianas da comunidade no port CNF, da RX 9070 XT (35,5 FPS) à RTX 3060 (16 FPS)</a></li>
+    <li><a href="https://www.tweaktown.com/news/114966/gta-6-on-pc-is-now-running-at-66-fps-in-4k-with-dlss-a-week-after-the-xbox-build-leaked/index.html" target="_blank" rel="noopener">TweakTown — Project GTAC alega 66 FPS em 4K numa RTX 2070, sem verificação independente</a></li>
+    <li><a href="https://www.notebookcheck.net/Unofficial-GTA-6-PC-port-runs-on-Lenovo-s-Legion-Go-S-handheld.1470144.0.html" target="_blank" rel="noopener">Notebookcheck — Port não oficial no Legion Go S: 17–22 FPS, ~40 com frame generation</a></li>
+    <li><a href="https://mezha.ua/en/news/gta-6-dosyagla-30-fps-na-pk-ta-60-fps-na-zlamaniy-playstation-317619/amp/" target="_blank" rel="noopener">Mezha — Grupo BoYoo a 25–30 FPS (RTX 5070 Ti) e os primeiros mods de PC</a></li>
+    <li><a href="https://www.modemguides.com/blogs/modemguides-blog/gta-6-pc-port-timeline-verified-claims" target="_blank" rel="noopener">Modem Guides — Linha do tempo dos ports, ~13,9 mil repositórios derrubados e os downloads falsos com malware</a></li>
+    <li><a href="https://gamersnews.com.br/requisitos-gta-6-pc-minimo-recomendado-estimativa/" target="_blank" rel="noopener">Gamers News — Requisitos do GTA 6 no PC (estimados): a RTX 3060 roda?</a></li>
+    <li><a href="https://viciados.net/gta-6/pc/" target="_blank" rel="noopener">Portal Viciados — GTA 6 no PC: estimativa de requisitos ancorada nos consoles</a></li>
+    <li><a href="https://www.globaldata.pt/blog/gta-vi-para-pc-as-nossas-previsoes-dos-requisitos-de-sistema/" target="_blank" rel="noopener">Globaldata — GTA VI para PC: previsões dos requisitos de sistema</a></li>
+    <li><a href="https://blog.acer.com/en/discussion/4504/is-your-pc-ready-for-gta-6-system-requirements" target="_blank" rel="noopener">Acer Corner — Is Your PC Ready for GTA 6 System Requirements?</a></li>
+    <li><a href="https://www.techradar.com/gaming/ps5-pro-vs-xbox-series-x" target="_blank" rel="noopener">TechRadar — PS5 Pro vs Xbox Series X: especificações comparadas</a></li>
+  </ul>
+</section>
+
+<section id="sugestao" class="sugestao">
+  <h2>Não achou sua configuração? Manda a sugestão</h2>
+  <p class="sub">Sua <strong>placa de vídeo</strong> ou seu <strong>processador</strong> não está na lista da calculadora? É muita variedade dos dois, então pode ter faltado o seu. Conta pra gente aqui embaixo qual é a sua placa de vídeo ou o seu processador que a gente avalia e coloca na lista na próxima atualização.</p>
+  <div class="grid">
+    <!-- ================================================================
+         FORMULÁRIO NO FORMSUBMIT (sem servidor, funciona na Vercel)
+         Como está montado:
+         1) DESTINATÁRIO (quem recebe a sugestão): vaps41.dev@gmail.com,
+            no action do form abaixo. Para trocar, troque só esse endereço.
+         2) O E-MAIL QUE CHEGA PARA O DONO DO SITE: assunto
+            "[Meu PC roda GTA 6?] Nova sugestão: <peça>" e corpo em tabela
+            (_template=table), com os campos numerados na ordem de leitura:
+            origem, nome, e-mail do cliente, o que faltou, peça, mensagem,
+            configuração testada e resultado da calculadora.
+         3) RESPOSTA AUTOMÁTICA PARA O CLIENTE (_autoresponse): assim que
+            ele envia, recebe um e-mail "Recebemos sua sugestão!" com uma
+            cópia do que mandou. Para isso funcionar, a documentação do
+            FormSubmit exige três coisas, todas já feitas aqui: campo de
+            e-mail chamado exatamente "email", reCAPTCHA LIGADO (por isso
+            NÃO existe _captcha=false aqui) e envio clássico do formulário,
+            sem AJAX (por isso o form faz POST direto, sem fetch).
+         4) RESPONDER AO CLIENTE: o campo "email" (copiado também para
+            _replyto no envio) vira o Reply-To do e-mail que chega na sua
+            caixa. É só apertar "Responder" no seu e-mail que a resposta
+            vai direto para o cliente.
+         5) REMETENTE: o FormSubmit não deixa trocar o endereço de quem
+            envia — os e-mails saem dos servidores dele, então não dá para
+            assinar como algo@verifiqueseogtarodanoseupc.com.br por aqui.
+            Para compensar, o nome do site vai no assunto e na assinatura
+            da resposta automática. Quando você tiver o domínio próprio
+            (ex.: o .com.br do site) com um serviço de e-mail dele, a gente
+            troca o remetente de verdade e o nome do site onde ele aparece.
+         6) ATIVAÇÃO (uma vez só): no primeiro envio, o FormSubmit manda um
+            e-mail "Activate Form" para vaps41.dev@gmail.com — clica no link
+            (confere o spam) e daí em diante tudo chega direto.
+         7) Quando o site estiver no ar na Vercel, dá para adicionar um
+            campo _next com o endereço do site para o cliente voltar para
+            cá depois de enviar, em vez de ficar na página do FormSubmit.
+         ================================================================ -->
+    <form class="card" id="sugestaoForm"
+          action="https://formsubmit.co/vaps41.dev@gmail.com" method="POST">
+      <input type="hidden" name="_subject" id="sugSubject" value="[Meu PC roda GTA 6?] Nova sugestão de configuração">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_replyto" id="sugReplyto" value="">
+      <input type="hidden" name="_autoresponse" id="sugAutoresponse" value="Recebemos sua sugestão! Obrigado por avisar qual placa de vídeo ou processador faltou na lista do site Meu PC roda GTA 6? (verifique se o GTA roda no seu PC). Vamos avaliar a peça e colocar na calculadora na próxima atualização. Abaixo vai uma cópia do que você enviou. Se a gente precisar de mais algum detalhe, respondemos neste mesmo e-mail. — Meu PC roda GTA 6?">
+      <input type="text" name="_honey" id="sugHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <input type="hidden" name="Origem" value="Site Meu PC roda GTA 6? — formulário Não achou sua configuração?">
+      <div class="field">
+        <label for="sugNome">Seu nome <small>(opcional)</small></label>
+        <input type="text" id="sugNome" name="1. Nome do cliente" placeholder="Como podemos te chamar?" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="sugEmail">Seu e-mail</label>
+        <input type="email" id="sugEmail" name="email" required placeholder="voce@exemplo.com" autocomplete="email">
+        <p class="disclaimer" style="margin-top:6px">É para ele que vai a confirmação de “recebemos sua sugestão” — e é por ele que a gente te responde, se precisar.</p>
+      </div>
+      <div class="field">
+        <label for="sugTipo">O que faltou na sua configuração?</label>
+        <select id="sugTipo" name="2. O que faltou">
+          <option>Não achei minha placa de vídeo</option>
+          <option>Não achei meu processador</option>
+          <option>Não achei nem minha placa nem meu processador</option>
+          <option>Outra sugestão para o site</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sugPeca">Qual placa de vídeo ou processador faltou? <small>(nome exato, se souber)</small></label>
+        <input type="text" id="sugPeca" name="3. Placa de vídeo / processador que faltou" placeholder="Ex.: placa RTX 4070 Ti · processador Ryzen 5 8500G…" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="sugMsg">Sua sugestão</label>
+        <textarea id="sugMsg" name="4. Mensagem do cliente" placeholder="Ex.: Minha configuração é uma RTX 4070 Ti com um Ryzen 7 5700X e 32 GB de RAM, mas a placa não aparece na lista. Podem adicionar?"></textarea>
+      </div>
+      <input type="hidden" name="5. Configuração testada na calculadora" id="sugConfig" value="(não testou)">
+      <input type="hidden" name="6. Resultado na calculadora" id="sugResultado" value="(sem resultado)">
+      <div class="acoes">
+        <button type="submit" class="copybtn" id="sugEnviar">Enviar sugestão</button>
+        <button type="button" class="baixarbtn" id="sugCopiar">Copiar texto</button>
+        <button type="button" class="baixarbtn" id="sugBaixar">Baixar em .txt</button>
+      </div>
+      <p class="feedback" id="sugFeedback" role="status" aria-live="polite"></p>
+    </form>
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-weight:900;font-style:italic">Como funciona</h3>
+      <ol class="passos">
+        <li><b>Escreve a sugestão</b> no formulário ao lado — seu nome, seu e-mail e qual placa de vídeo ou processador seu não está na lista.</li>
+        <li><b>Toca em “Enviar sugestão”</b> e confirma rapidinho que você não é um robô. A sugestão vai direto para o e-mail do dono do site, já com a configuração que você testou na calculadora.</li>
+        <li><b>Você recebe a confirmação na hora:</b> um e-mail do site <b>Meu PC roda GTA 6?</b> dizendo “recebemos sua sugestão”, com uma cópia do que você mandou.</li>
+        <li><b>A gente lê e coloca na lista.</b> Conferimos a placa ou o processador e ele entra na calculadora na próxima atualização. Se precisar de algum detalhe, respondemos direto no seu e-mail.</li>
+      </ol>
+      <p class="disclaimer">O envio é feito pelo serviço de formulários FormSubmit, que encaminha a sugestão para o e-mail do site e a confirmação para o seu — este site não guarda nada do que você digita aqui, e seu e-mail só é usado para confirmar e responder a sugestão. Se preferir, os botões “Copiar texto” e “Baixar em .txt” geram a sugestão prontinha para você mandar do seu jeito.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Site de fã, sem ligação com a Rockstar Games, Sony ou Microsoft. Grand Theft Auto VI é marca da Take-Two Interactive. Estimativas de desempenho não são garantia — os requisitos oficiais de PC ainda não existem.</div>
+</footer>
+
+<script>
+"use strict";
+/* Pontuações relativas: RTX 3060 = 100 (GPU) e Ryzen 5 3600 = 100 (CPU),
+   calibradas pelas estimativas das fontes citadas na página. */
+var CPUS = [
+  ["Intel — gerações recentes", [
+    ["Core Ultra 9 285K",168],["Core Ultra 7 265K",158],["Core Ultra 5 245K",145],
+    ["Core i9-14900K / 13900K",165],["Core i7-14700K / 13700K",155],["Core i5-14600K / 13600K",148],
+    ["Core i9-12900K",148],["Core i7-12700K / 12700",140],["Core i5-12600K",132],
+    ["Core i5-12400F / 12400",122],["Core i7-11700K",118],["Core i5-11400F",108],
+    ["Core i7-10700K / 10700",112],["Core i5-10400F / 10400",100],["Core i7-9700K",102],
+    ["Core i5-9400F",88],["Core i3-12100F",110],["Core i3-10100F",82],
+    ["Core i7-8700K",92],["Core i5-8400",76],["Core i7-7700K ou anterior",70]
+  ]],
+  ["AMD Ryzen", [
+    ["Ryzen 7 9800X3D",190],["Ryzen 9 9950X / 9900X",172],["Ryzen 7 9700X",162],
+    ["Ryzen 5 9600X",152],["Ryzen 7 7800X3D",178],["Ryzen 9 7950X / 7900X",165],
+    ["Ryzen 7 7700X / 7700",152],["Ryzen 5 7600X / 7600",142],["Ryzen 7 5800X3D",150],
+    ["Ryzen 9 5900X",140],["Ryzen 7 5800X / 5700X",132],["Ryzen 5 5600X / 5600",124],
+    ["Ryzen 5 5500",112],["Ryzen 7 3700X",108],["Ryzen 5 3600",100],
+    ["Ryzen 5 2600",82],["Ryzen 3 3300X / 3100",86],["Ryzen 5 1600 / 2400G",68]
+  ]],
+  ["Outros / notebook", [
+    ["Notebook gamer recente (i7/Ryzen 7 HX)",135],["Notebook gamer intermediário (i5/Ryzen 5 H)",112],
+    ["Notebook comum / ultrabook",72],["Processador antigo (pré-2017)",55]
+  ]]
+];
+var GPUS = [
+  ["NVIDIA GeForce RTX série 50", [
+    ["RTX 5090",430,32],["RTX 5080",305,16],["RTX 5070 Ti",262,16],["RTX 5070",212,12],
+    ["RTX 5060 Ti 16 GB",168,16],["RTX 5060 Ti 8 GB",165,8],["RTX 5060",148,8],["RTX 5050",118,8]
+  ]],
+  ["NVIDIA GeForce RTX série 40", [
+    ["RTX 4090",360,24],["RTX 4080 Super / 4080",295,16],["RTX 4070 Ti Super",248,16],
+    ["RTX 4070 Ti",228,12],["RTX 4070 Super",205,12],["RTX 4070",182,12],
+    ["RTX 4060 Ti 16 GB",150,16],["RTX 4060 Ti 8 GB",148,8],["RTX 4060",128,8]
+  ]],
+  ["NVIDIA GeForce RTX série 30", [
+    ["RTX 3090 Ti / 3090",235,24],["RTX 3080 Ti",218,12],["RTX 3080",200,10],
+    ["RTX 3070 Ti",168,8],["RTX 3070",155,8],["RTX 3060 Ti",140,8],
+    ["RTX 3060 12 GB",100,12],["RTX 3060 8 GB",92,8],["RTX 3050",72,8]
+  ]],
+  ["NVIDIA GeForce RTX 20 / GTX", [
+    ["RTX 2080 Ti",158,11],["RTX 2080 Super / 2080",132,8],["RTX 2070 Super",122,8],
+    ["RTX 2070",110,8],["RTX 2060 Super",102,8],["RTX 2060",86,6],
+    ["GTX 1660 Super / Ti",76,6],["GTX 1660",68,6],["GTX 1650 Super",60,4],
+    ["GTX 1650",48,4],["GTX 1080 Ti",118,11],["GTX 1080",92,8],["GTX 1070",74,8],
+    ["GTX 1060 6 GB",52,6],["GTX 1050 Ti",34,4]
+  ]],
+  ["AMD Radeon RX série 9000 / 7000", [
+    ["RX 9070 XT",252,16],["RX 9070",222,16],["RX 9060 XT 16 GB",162,16],["RX 9060 XT 8 GB",158,8],
+    ["RX 7900 XTX",285,24],["RX 7900 XT",242,20],["RX 7800 XT",192,16],
+    ["RX 7700 XT",165,12],["RX 7600 XT",132,16],["RX 7600",118,8]
+  ]],
+  ["AMD Radeon RX série 6000 / 5000", [
+    ["RX 6950 XT / 6900 XT",215,16],["RX 6800 XT",195,16],["RX 6800",172,16],
+    ["RX 6750 XT",152,12],["RX 6700 XT",145,12],["RX 6700",128,10],
+    ["RX 6650 XT",118,8],["RX 6600 XT",112,8],["RX 6600",96,8],["RX 6500 XT",62,4],
+    ["RX 5700 XT",108,8],["RX 5600 XT",82,6],["RX 5500 XT",62,8],["RX 580 / 590",50,8]
+  ]],
+  ["Intel Arc / integradas", [
+    ["Intel Arc B580",125,12],["Intel Arc A770",118,16],["Intel Arc A750",102,8],
+    ["Radeon 780M / 890M (integrada)",42,0],["Iris Xe / Arc integrada",34,0],["Vega integrada (Ryzen G)",28,0]
+  ]]
+];
+
+function fillSelect(id, groups, withVram){
+  var sel = document.getElementById(id);
+  groups.forEach(function(g){
+    var og = document.createElement("optgroup"); og.label = g[0];
+    g[1].forEach(function(item){
+      var o = document.createElement("option");
+      o.textContent = item[0] + (withVram && item[2] ? " · " + item[2] + " GB VRAM" : "");
+      o.value = item[0];
+      o.dataset.score = item[1];
+      if (withVram) o.dataset.vram = item[2];
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+  });
+}
+fillSelect("cpu", CPUS, false);
+fillSelect("gpu", GPUS, true);
+
+var state = { ram:16, storage:"nvme", quality:"medio", res:1080 };
+function seg(id, key, numeric){
+  var box = document.getElementById(id);
+  box.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    box.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    state[key] = numeric ? Number(b.dataset.v) : b.dataset.v;
+    calc();
+  });
+}
+seg("ram","ram",true); seg("storage","storage",false);
+seg("quality","quality",false); seg("res","res",true);
+["cpu","gpu","upscale","fg"].forEach(function(id){
+  document.getElementById(id).addEventListener("change", calc);
+});
+
+function setSelect(id, name){
+  var sel = document.getElementById(id);
+  for (var i=0;i<sel.options.length;i++){
+    if (sel.options[i].value === name){ sel.selectedIndex = i; return; }
+  }
+}
+function setSeg(id, key, value){
+  var box = document.getElementById(id);
+  box.querySelectorAll("button").forEach(function(b){
+    var on = String(b.dataset.v) === String(value);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) state[key] = (typeof value === "number") ? value : b.dataset.v;
+  });
+}
+var PRESETS = {
+  fraco:   { cpu:"Ryzen 5 3600", gpu:"GTX 1660 Super / Ti", ram:16, storage:"sata" },
+  popular: { cpu:"Ryzen 5 5600X / 5600", gpu:"RTX 4060", ram:16, storage:"nvme" },
+  forte:   { cpu:"Ryzen 7 7800X3D", gpu:"RTX 4070 Super", ram:32, storage:"nvme" },
+  top:     { cpu:"Ryzen 7 9800X3D", gpu:"RTX 5080", ram:32, storage:"nvme" }
+};
+document.querySelector(".presets").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-preset]"); if(!b) return;
+  var p = PRESETS[b.dataset.preset];
+  setSelect("cpu", p.cpu); setSelect("gpu", p.gpu);
+  setSeg("ram","ram",p.ram); setSeg("storage","storage",p.storage);
+  calc();
+});
+
+var RES = [
+  { v:720,  label:"720p",       sub:"1280 × 720",   mult:1.55, vram:6 },
+  { v:1080, label:"1080p",      sub:"1920 × 1080",  mult:1.00, vram:8 },
+  { v:1440, label:"2K · 1440p", sub:"2560 × 1440",  mult:0.62, vram:12 },
+  { v:2160, label:"4K",         sub:"3840 × 2160",  mult:0.36, vram:16 }
+];
+var QUALITY = { baixo:1.35, medio:1.0, alto:0.78, ultra:0.62, rt:0.44 };
+var QUALITY_LABEL = { baixo:"baixo", medio:"médio", alto:"alto", ultra:"ultra", rt:"ultra + ray tracing" };
+
+function fpsColor(f){
+  if (f >= 60) return "var(--green)";
+  if (f >= 45) return "#a6ff3d";
+  if (f >= 30) return "var(--yellow)";
+  if (f >= 20) return "var(--orange)";
+  return "var(--red)";
+}
+
+var lastResult = null;
+function calc(){
+  var cpuSel = document.getElementById("cpu"), gpuSel = document.getElementById("gpu");
+  var cpu = cpuSel.options[cpuSel.selectedIndex], gpu = gpuSel.options[gpuSel.selectedIndex];
+  var cpuScore = Number(cpu.dataset.score), gpuScore = Number(gpu.dataset.score);
+  var vram = Number(gpu.dataset.vram || 0);
+  var upscale = document.getElementById("upscale").checked;
+  var fg = document.getElementById("fg").checked;
+
+  var cpuCap = cpuScore * 0.52;                       // teto de FPS imposto pela CPU
+  var base = Math.min(gpuScore * 0.42, cpuCap);       // 1080p médio, sem upscaling
+  base *= QUALITY[state.quality];
+  if (state.ram <= 8) base *= 0.78;
+  if (state.storage === "hdd") base *= 0.92;
+  if (state.storage === "sata") base *= 0.98;
+
+  var rows = RES.map(function(r){
+    var f = base * r.mult;
+    if (upscale) f *= 1.35;
+    var vramOk = vram === 0 || vram >= r.vram;
+    if (!vramOk) f *= 0.86;
+    var baseFps = f;
+    if (fg) f *= 1.7;
+    return { res:r, fps:f, baseFps:baseFps, vramOk:vramOk };
+  });
+
+  var mine = rows.filter(function(x){ return x.res.v === state.res; })[0];
+  var f = mine.fps;
+  var score = Math.max(2, Math.min(100, Math.round(f / 90 * 100)));
+  if (state.ram <= 8) score = Math.min(score, 45);
+  if (state.storage === "hdd") score = Math.min(score, 55);
+
+  var title, text;
+  if (f < 20){ title = "Não vai rodar bem 😬"; text = "Nessa configuração o GTA VI ficaria abaixo dos 20 FPS em " + mine.res.label + " — experiência travada. Seria preciso trocar a placa de vídeo (e provavelmente o resto junto)."; }
+  else if (f < 30){ title = "Sofrível…"; text = "Dá para abrir o jogo, mas abaixo dos 30 FPS dos consoles. Baixar a resolução e a qualidade, com DLSS/FSR, é o caminho para tornar jogável."; }
+  else if (f < 45){ title = "Roda igual aos consoles 🎮"; text = "Você fica na faixa dos 30 FPS do PS5 e do Xbox Series X — jogável e bonito, mas sem a fluidez dos 60 FPS."; }
+  else if (f < 60){ title = "Roda bem, quase liso"; text = "Acima dos consoles e perto dos 60 FPS. Com um ajuste fino de qualidade ou upscaling, chega lá."; }
+  else if (f < 90){ title = "Roda liso a 60+ FPS 🔥"; text = "Seu PC passa dos consoles com folga em " + mine.res.label + ". É a experiência que o pessoal de PC está esperando."; }
+  else { title = "Sobra PC pra Leonida 🚀"; text = "Desempenho de sobra em " + mine.res.label + " — dá para subir a qualidade, ligar ray tracing ou mirar numa resolução maior."; }
+
+  document.getElementById("ring").style.setProperty("--p", score);
+  document.getElementById("score").textContent = score;
+  document.getElementById("verdictTitle").textContent = title;
+  document.getElementById("verdictText").textContent = text;
+
+  document.getElementById("fgLegend").className = "fglegend" + (fg ? " on" : "");
+  document.getElementById("fpsRows").innerHTML = rows.map(function(x){
+    var lo = Math.max(1, Math.round(x.fps * 0.85)), hi = Math.round(x.fps * 1.15);
+    var w = Math.min(100, x.fps / 120 * 100);
+    var bar, val;
+    if (fg){
+      var nLo = Math.max(1, Math.round(x.baseFps * 0.85)), nHi = Math.round(x.baseFps * 1.15);
+      var nw = Math.min(w, x.baseFps / 120 * 100);
+      bar = '<div class="bar"><i style="width:' + nw + '%;background:' + fpsColor(x.baseFps) + '"></i>' +
+        '<i class="genpart" style="left:' + nw + '%;width:' + Math.max(0, w - nw) + '%;background-color:' + fpsColor(x.fps) + '"></i></div>';
+      val = '<div class="val"><span class="pair">' +
+        '<span class="nat"><small>nativo</small>' + nLo + '–' + nHi + '</span>' +
+        '<span class="gen"><small>com frame gen.</small>' + lo + '–' + hi + ' FPS</span>' +
+        '</span></div>';
+    } else {
+      bar = '<div class="bar"><i style="width:' + w + '%;background:' + fpsColor(x.fps) + '"></i></div>';
+      val = '<div class="val">' + lo + '–' + hi + ' FPS<small>estimativa nativa</small></div>';
+    }
+    return '<div class="fpsrow' + (fg ? " fg" : "") + (x.res.v === state.res ? " sel" : "") + '">' +
+      '<div class="res">' + x.res.label + '<small>' + x.res.sub + '</small></div>' +
+      bar + val + '</div>';
+  }).join("");
+
+  var notes = [];
+  var gpuLimited = gpuScore * 0.42 <= cpuCap;
+  if (gpuScore < 76) notes.push(["bad","<b>Placa de vídeo abaixo do piso:</b> o Xbox Series S (a máquina mais fraca com GTA VI) equivale a uma GTX 1660 Super/RTX 2060. A sua fica abaixo disso."]);
+  else if (gpuScore < 100) notes.push(["warn","<b>Placa no limite:</b> você está na faixa do Series S/PS5. Espere 30 FPS em 1080p com qualidade baixa/média e upscaling."]);
+  else if (gpuScore >= 182) notes.push(["good","<b>Placa acima do PS5 Pro:</b> sua GPU supera o console mais forte da geração — 60 FPS é uma meta realista."]);
+  if (!gpuLimited && f < 75) notes.push(["warn","<b>Gargalo no processador:</b> sua CPU limita os FPS antes da placa de vídeo. Um Ryzen X3D ou Core i5/i7 recente destrava o desempenho."]);
+  if (state.ram <= 8) notes.push(["bad","<b>8 GB de RAM é pouco:</b> o mínimo estimado é 16 GB. Com 8 GB, espere engasgos e carregamentos constantes no mundo aberto."]);
+  else if (state.ram === 16) notes.push(["","<b>16 GB de RAM:</b> atende o mínimo estimado. Para 2K/4K com tudo no alto, 32 GB é o confortável."]);
+  else notes.push(["good","<b>" + state.ram + " GB de RAM:</b> memória de sobra para o jogo e para deixar o navegador aberto."]);
+  if (vram > 0 && vram <= 6) notes.push(["warn","<b>Só " + vram + " GB de VRAM:</b> texturas terão de ficar no baixo e a resolução dinâmica vai trabalhar bastante."]);
+  else if (vram === 8) notes.push(["warn","<b>8 GB de VRAM no limite:</b> funciona em 1080p; em 2K com texturas altas pode faltar memória de vídeo."]);
+  else if (vram >= 12) notes.push(["good","<b>" + vram + " GB de VRAM:</b> espaço confortável para texturas altas."]);
+  if (state.storage === "hdd") notes.push(["bad","<b>HD comum é problema:</b> o jogo foi feito para SSD e passa de 200 GB. Num HD, espere carregamentos longos e objetos surgindo do nada."]);
+  else if (state.storage === "sata") notes.push(["warn","<b>SSD SATA quebra o galho,</b> mas um NVMe é o recomendado para acompanhar o streaming do mundo aberto."]);
+  if (fg && mine.baseFps < 30) notes.push(["warn","<b>Frame Generation não faz milagre:</b> com FPS base abaixo de 30, os quadros gerados deixam o jogo com sensação de atraso. Suba o FPS real primeiro."]);
+  if (!upscale && f < 60) notes.push(["","<b>Dica:</b> ligar o DLSS/FSR costuma render ~35% mais FPS com perda visual pequena — é assim que os consoles fazem."]);
+
+  var equiv = gpuScore < 76 ? "abaixo do Xbox Series S" :
+              gpuScore < 122 ? "na faixa do Xbox Series S / PS5" :
+              gpuScore < 155 ? "na faixa do PS5 / Xbox Series X" :
+              gpuScore < 190 ? "na faixa do PS5 Pro" : "acima de qualquer console";
+  notes.push(["","<b>Comparando com os consoles:</b> sua placa de vídeo está <b>" + equiv + "</b>. Lembre que todos eles rodam o GTA VI a 30 FPS."]);
+
+  document.getElementById("notes").innerHTML = notes.map(function(n){
+    return '<li class="' + n[0] + '">' + n[1] + '</li>';
+  }).join("");
+
+  lastResult = { cpu:cpu.value, gpu:gpu.value, ram:state.ram, storage:state.storage,
+    quality:QUALITY_LABEL[state.quality], res:mine.res.label, score:score, title:title,
+    rows:rows, upscale:upscale, fg:fg };
+}
+
+document.getElementById("copyBtn").addEventListener("click", function(){
+  if (!lastResult) return;
+  var r = lastResult;
+  var lines = [
+    "Meu PC roda GTA 6? — " + r.title.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"").trim() + " (nota " + r.score + "/100)",
+    "CPU: " + r.cpu + " · GPU: " + r.gpu + " · " + r.ram + " GB RAM · " +
+      (r.storage === "nvme" ? "SSD NVMe" : r.storage === "sata" ? "SSD SATA" : "HD"),
+    "Qualidade " + r.quality + (r.upscale ? ", DLSS/FSR ligado" : "") + (r.fg ? ", frame generation ligado" : "")
+  ];
+  r.rows.forEach(function(x){
+    if (r.fg){
+      lines.push(x.res.label + ": " + Math.round(x.baseFps*0.85) + "–" + Math.round(x.baseFps*1.15) +
+        " FPS nativos · " + Math.round(x.fps*0.85) + "–" + Math.round(x.fps*1.15) + " FPS com frame generation (estimativa)");
+    } else {
+      lines.push(x.res.label + ": " + Math.round(x.fps*0.85) + "–" + Math.round(x.fps*1.15) + " FPS nativos (estimativa)");
+    }
+  });
+  lines.push("Estimativa baseada no hardware dos consoles — a Rockstar ainda não divulgou requisitos de PC.");
+  var btn = this;
+  function done(){ btn.textContent = "Resultado copiado ✓"; setTimeout(function(){ btn.textContent = "Copiar meu resultado"; }, 2200); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lines.join("\n")).then(done, done);
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = lines.join("\n"); document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+});
+
+/* Formulário de sugestão sem servidor, no FormSubmit (detalhes e o que
+   trocar no comentário do formulário, no HTML acima). O envio é o POST
+   clássico do próprio formulário — sem AJAX e com reCAPTCHA ligado,
+   porque é assim que a resposta automática "recebemos" para o cliente
+   funciona no FormSubmit. O JavaScript aqui só prepara os campos ocultos
+   antes do envio: assunto com a peça, Reply-To com o e-mail do cliente,
+   resposta automática personalizada e a configuração/resultado testados.
+   Copiar/baixar continuam como reserva. */
+function montarSugestao(){
+  var nome = document.getElementById("sugNome").value.trim();
+  var email = document.getElementById("sugEmail").value.trim();
+  var tipo = document.getElementById("sugTipo").value;
+  var peca = document.getElementById("sugPeca").value.trim();
+  var msg = document.getElementById("sugMsg").value.trim();
+  if (!peca && !msg) return null;
+  var linhas = ["Sugestão para o site “Meu PC roda GTA 6?”", "Tipo: " + tipo];
+  if (nome) linhas.push("Nome: " + nome);
+  if (email) linhas.push("E-mail para resposta: " + email);
+  if (peca) linhas.push("Placa de vídeo / processador que faltou: " + peca);
+  if (msg) linhas.push("Mensagem: " + msg);
+  if (lastResult){
+    linhas.push("Configuração que eu testei: " + lastResult.cpu + " · " + lastResult.gpu +
+      " · " + lastResult.ram + " GB RAM · " +
+      (lastResult.storage === "nvme" ? "SSD NVMe" : lastResult.storage === "sata" ? "SSD SATA" : "HD"));
+  }
+  return linhas.join("\n");
+}
+function sugFeedback(texto, tipo){
+  var f = document.getElementById("sugFeedback");
+  f.textContent = texto;
+  f.className = "feedback on " + (tipo === true ? "ok" : tipo === "aviso" ? "aviso" : "erro");
+}
+function sugConfigTestada(){
+  if (!lastResult) return "";
+  return lastResult.cpu + " · " + lastResult.gpu + " · " + lastResult.ram + " GB RAM · " +
+    (lastResult.storage === "nvme" ? "SSD NVMe" : lastResult.storage === "sata" ? "SSD SATA" : "HD");
+}
+function sugTextoOuErro(){
+  var texto = montarSugestao();
+  if (!texto){
+    sugFeedback("Escreve pelo menos qual placa de vídeo ou processador faltou, ou a sua sugestão, e tenta de novo.", false);
+    document.getElementById("sugPeca").focus();
+  }
+  return texto;
+}
+document.getElementById("sugestaoForm").addEventListener("submit", function(e){
+  /* Campo-armadilha anti-spam: gente não vê, robô preenche. */
+  if (document.getElementById("sugHoney").value){ e.preventDefault(); return; }
+  if (!sugTextoOuErro()){ e.preventDefault(); return; }
+  /* Prepara os campos ocultos e deixa o formulário enviar do jeito
+     clássico (POST direto para o FormSubmit). É esse envio, com o
+     reCAPTCHA ligado, que libera a resposta automática ao cliente. */
+  var nome = document.getElementById("sugNome").value.trim();
+  var email = document.getElementById("sugEmail").value.trim();
+  var peca = document.getElementById("sugPeca").value.trim();
+  document.getElementById("sugReplyto").value = email;
+  document.getElementById("sugSubject").value =
+    "[Meu PC roda GTA 6?] Nova sugestão" + (peca ? ": " + peca : " de configuração") +
+    (nome ? " — de " + nome : "");
+  document.getElementById("sugAutoresponse").value =
+    (nome ? "Olá, " + nome + "! " : "Olá! ") +
+    "Recebemos sua sugestão no site Meu PC roda GTA 6? (verifique se o GTA roda no seu PC)." +
+    (peca ? " A peça que faltou na lista foi: " + peca + "." : "") +
+    " Vamos avaliar e colocar na calculadora na próxima atualização. " +
+    "Abaixo vai uma cópia do que você enviou. Se a gente precisar de mais algum detalhe, " +
+    "respondemos neste mesmo e-mail. Obrigado por ajudar a deixar o site mais completo! " +
+    "— Meu PC roda GTA 6?";
+  document.getElementById("sugConfig").value = sugConfigTestada() || "(não testou)";
+  document.getElementById("sugResultado").value = lastResult
+    ? lastResult.title.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, "").trim() +
+      " — nota " + lastResult.score + "/100 em " + lastResult.res +
+      " (qualidade " + lastResult.quality +
+      (lastResult.upscale ? ", DLSS/FSR ligado" : "") +
+      (lastResult.fg ? ", frame generation ligado" : "") + ")"
+    : "(sem resultado)";
+  var btn = document.getElementById("sugEnviar");
+  btn.textContent = "Enviando…";
+  sugFeedback("Enviando… Na próxima tela, confirma rapidinho que você não é um robô. Depois disso, a confirmação “recebemos sua sugestão” chega no seu e-mail.", "aviso");
+});
+document.getElementById("sugCopiar").addEventListener("click", function(){
+  var texto = sugTextoOuErro();
+  if (!texto) return;
+  var btn = this;
+  function done(){
+    btn.textContent = "Copiado ✓";
+    setTimeout(function(){ btn.textContent = "Copiar texto"; }, 2600);
+    sugFeedback("Sugestão copiada! Agora é só colar e mandar para a gente onde você viu este site.", true);
+  }
+  function falhou(){
+    sugFeedback("Não consegui copiar automaticamente. Toca em “Baixar em .txt” e manda o arquivo para a gente.", false);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(done, falhou);
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = texto; document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(err){}
+    document.body.removeChild(ta);
+    if (ok) done(); else falhou();
+  }
+});
+document.getElementById("sugBaixar").addEventListener("click", function(){
+  var texto = sugTextoOuErro();
+  if (!texto) return;
+  var blob = new Blob([texto], { type:"text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "sugestao-meu-pc-roda-gta-6.txt";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  sugFeedback("Arquivo baixado! Manda ele para a gente onde você viu este site — a gente avalia e coloca sua placa ou processador na lista.", true);
+});
+
+/* Configuração inicial: o PC gamer mais comum no Brasil */
+setSelect("cpu", "Ryzen 5 5600X / 5600");
+setSelect("gpu", "RTX 4060");
+calc();
+</script>
+</body>
+</html>
